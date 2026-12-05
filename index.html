@@ -7,9 +7,26 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap"><canvas id="c" width="800" height="450"></canvas>
-<div class="ov" id="ov"><div class="big">🚡</div><h2>Gondola Chronograph</h2><p>Collect all the gears ⚙️, then park at the glowing tower!</p><button id="go">▶ Play</button></div></div>
-<div class="pad"><div class="grp"><button data-k="l">◀</button><button data-k="r">▶</button></div><div class="grp" id="ud"><button data-k="u">▲</button><button data-k="d">▼</button></div></div>
+<div class="screen on" id="menu"><div class="card">
+<div class="logo">🚡</div><div class="sub">G1174 · FOREST WING SHOT</div><h1>GONDOLA CHRONOGRAPH</h1>
+<p>Ride the cable-car through 10 forests. Shoot the flying birds with your double-barrel gun, then dock the swinging gondola at the glowing station before the clock runs out.</p>
+<div class="pill" id="mst">★ 0 / 30 Stars · Unlocked: 1 / 10</div>
+<button class="main" id="play">▶ PLAY</button>
+<div class="row"><button id="how">HOW TO PLAY</button><button id="set">SETTINGS</button></div>
+<p style="font-size:12px;margin-bottom:0">Tip: landscape gives the best view.</p></div></div>
+
+<div class="screen" id="levels"><div class="card"><div class="hdr"><button class="bk">←</button><div><h2>SELECT FOREST</h2><p style="margin:0">Stages 1–5 are easy. Stages 6–10 are tough.</p></div></div><div class="list" id="list"></div></div></div>
+
+<div class="screen" id="how"><div class="card"><div class="hdr"><button class="bk">←</button><h2>HOW TO PLAY</h2></div>
+<ol><li>◀ ▶ slide the gondola along the cable. ▲ ▼ shorten or lengthen the rope.</li><li>Tap the screen to aim and fire your double-barrel gun. It holds 2 shells, then reloads.</li><li>Every shot kicks the gondola back and makes it swing! Slow down and steady it.</li><li>Birds fly in from both sides. Duck 10, sparrow and parrot 20, eagle 30, golden bird 50.</li><li>White doves are friendly. Hit one and you lose 20 points.</li><li>Reach the goal score, then park the gondola still at the glowing station before the chronograph hits zero.</li><li>In tough stages, rock pillars are in the way. Do not bump them!</li></ol></div></div>
+
+<div class="screen" id="setp"><div class="card"><div class="hdr"><button class="bk">←</button><h2>SETTINGS</h2></div>
+<div class="row"><button id="snd">Sound: ON</button></div><div class="row"><button id="rst">Reset progress</button></div></div></div>
+
+<div class="screen" id="game"><div class="wrap"><canvas id="c" width="800" height="450"></canvas><div class="ov" id="ov"></div></div>
+<div class="pad"><div class="grp"><button data-k="l">◀</button><button data-k="r">▶</button></div><div class="grp"><button data-k="u">▲</button><button data-k="d">▼</button></div></div>
+<div class="bar"><button id="gl">← Forests</button><button id="gr">↻ Restart</button></div></div>
+
 <script src="script.js"></script>
 </body>
 </html>
