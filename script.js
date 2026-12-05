@@ -25,7 +25,7 @@ const tot=()=>save.st.reduce((a,b)=>a+(b||0),0);
 function menu(){$('mst').textContent=(save.st[9]>0?'👑 MASTER · ':'')+'★ '+tot()+' / 30 Stars · Unlocked: '+save.un+' / 10';$('snd').textContent='Sound: '+(snd?'ON':'OFF');}
 function build(){$('list').innerHTML=TH.map((t,i)=>{const s=save.st[i]||0,lk=i>=save.un;return '<div class="lv'+(lk?' lk':'')+'" data-i="'+i+'"><b>'+(lk?'🔒 ':'')+'STAGE '+(i+1)+' · '+(i<5?'EASY':'<em>TOUGH</em>')+'</b><span>'+t.n+'</span><i>'+'★'.repeat(s)+'☆'.repeat(3-s)+'</i></div>';}).join('');}
 $('list').onclick=e=>{const d=e.target.closest('.lv');if(d&&!d.classList.contains('lk')){sfx('click');start(+d.dataset.i);}};
-$('play').onclick=()=>{sfx('click');scr('levels')};$('how').onclick=()=>scr('how');$('set').onclick=()=>scr('setp');
+$('play').onclick=()=>{sfx('click');scr('levels')};$('how').onclick=()=>scr('how-screen');$('set').onclick=()=>scr('setp');
 document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>scr('menu'));
 $('snd').onclick=()=>{snd=!snd;persist();menu();sfx('click')};
 $('rst').onclick=()=>{save={un:1,st:[]};persist();menu();$('rst').textContent='Progress reset ✓'};
@@ -43,7 +43,7 @@ function sfx(k){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkit
  else osc(500,650,.05,'sine',.1);}catch(e){}}
 function mkTrees(){const a=[];for(let k=0;k<16;k++)a.push({x:k*55+Math.random()*30,b:352+Math.random()*14,s:.55+Math.random()*.3,f:1});for(let k=0;k<9;k++)a.push({x:k*100+Math.random()*60,b:428,s:.95+Math.random()*.35,f:0});return a;}
 function start(i){const L=LVL(i),fx=L.th.fx;g={i,L,score:0,ammo:L.ammo,loaded:2,rel:0,time:L.time,T:[],fx:[],trees:mkTrees(),amb:Array.from({length:fx?(fx=='fly'?22:40):0},()=>({x:Math.random()*W,y:Math.random()*H,v:Math.random()*30+15,p:Math.random()*6})),streak:0,combo:1,hits:0,shots:0,kick:0,shake:0,flash:0,ready:1.3,state:'play',sp:[0,.6,1.2],endT:0,gr:0,a:-1.57,x:60,v:0,th:0,w:0,Lr:140,hold:0,crashes:0};$('ov').style.display='none';scr('game');}
-const pts=()=>{const s=Math.sin(g.th),c=Math.cos(g.th);return{ex:g.x+g.Lr*s,ey:RY+g.Lr*c,cx:g.x+(g.Lr+20)*s,cy:RY+(g.Lr+20)*c,gx:g.x+(g.Lr+6)*s,gy:RY+(g.Lr+6)*c};};
+const pts=()=>{const s=Math.sin(g.th),c=Math.cos(g.th);return{ex:g.x+g.Lr*s,ey:RY+g.Lr*c,cx:g.x+(g.Lr+20)*s,cy:RY+(g.Lr+20)*c,gx:g.x+(g.Lr+6)*s+24*c,gy:RY+(g.Lr+6)*c+24*s};};
 function aim(){const p=pts();let a=Math.atan2(my-p.gy,mx-p.gx);if(a>0)a=a<1.57?-.1:-Math.PI+.1;return Math.max(-Math.PI+.1,Math.min(-.1,a));}
 function phys(dt){const e=g.L.easy,a=(K.r-K.l)*(e?420:520);g.v+=a*dt;g.v*=1-(e?1.6:.6)*dt;g.v=Math.max(-300,Math.min(300,g.v));g.x+=g.v*dt;
  if(g.x<30){g.x=30;g.v=0}if(g.x>770){g.x=770;g.v=0}
@@ -107,9 +107,15 @@ function bird(t){const c=X,d=t.d,w=t.w,h=t.h,fl=t.dead?.6:Math.sin(t.ph)*.9;c.sa
  if(t.type=='dove'){c.strokeStyle='#ffd0d0';c.lineWidth=2;c.beginPath();c.ellipse(0,-h*.8,h*.35,h*.1,0,0,7);c.stroke();}
  c.restore();}
 function pillar(o,th){const q=X.createLinearGradient(o[0],0,o[0]+o[1],0);q.addColorStop(0,'#5d5346');q.addColorStop(.4,'#8b7d6a');q.addColorStop(1,'#4a4136');X.fillStyle=q;X.fillRect(o[0],o[2],o[1],GY-o[2]);X.fillStyle=th.tc[0];X.beginPath();X.ellipse(o[0]+o[1]/2,o[2],o[1]/2+6,10,0,0,7);X.fill();}
-function cabin(p){X.save();X.translate(p.ex,p.ey);X.rotate(g.th);X.fillStyle='#2a2f38';X.fillRect(-3,-2,6,10);
- X.fillStyle='#c0392b';X.beginPath();X.roundRect(-26,8,52,34,8);X.fill();X.fillStyle='#f2c14e';X.beginPath();X.roundRect(-30,3,60,8,4);X.fill();
- X.fillStyle='#bfe9ff';X.fillRect(-20,16,14,12);X.fillRect(6,16,14,12);X.fillStyle='#8a2418';X.fillRect(-2,16,4,24);X.restore();}
+function cabin(p){X.save();X.translate(p.ex,p.ey);X.rotate(g.th);
+ X.fillStyle='#35404a';X.fillRect(-4,-19,8,23);X.fillStyle='#d5b45e';X.beginPath();X.roundRect(-12,-22,24,7,3);X.fill();
+ const body=X.createLinearGradient(-24,0,24,0);body.addColorStop(0,'#1c5e5d');body.addColorStop(.5,'#328986');body.addColorStop(1,'#174c50');
+ X.fillStyle=body;X.beginPath();X.moveTo(-26,12);X.quadraticCurveTo(-26,5,-19,5);X.lineTo(19,5);X.quadraticCurveTo(26,5,26,12);X.lineTo(23,34);X.quadraticCurveTo(22,41,15,41);X.lineTo(-15,41);X.quadraticCurveTo(-22,41,-23,34);X.closePath();X.fill();
+ X.fillStyle='#d5b45e';X.beginPath();X.roundRect(-31,1,62,8,4);X.fill();
+ X.fillStyle='#a9e3e3';X.beginPath();X.roundRect(-20,14,14,13,3);X.roundRect(6,14,14,13,3);X.fill();
+ X.fillStyle='rgba(255,255,255,.45)';X.fillRect(-18,16,3,8);X.fillRect(8,16,3,8);
+ X.fillStyle='#153e40';X.beginPath();X.roundRect(-3,13,6,25,2);X.fill();
+ X.fillStyle='#d5b45e';X.fillRect(-22,34,44,3);X.restore();}
 // Classic break-action double rifle: walnut stock, engraved silver receiver, long blued barrels
 function gun(p){const a=aim();g.a=a;
  X.save();X.translate(p.gx,p.gy);X.rotate(a);if(Math.cos(a)<0)X.scale(1,-1);X.scale(.55,.55);X.translate(-g.kick*18,0);
